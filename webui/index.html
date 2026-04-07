@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Scholarly Atelier | Academic AI Suite</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Roboto+Serif:ital,opsz,wght@0,8..144,400;0,8..144,500;1,8..144,400&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#d8e3fb",
+                        "tertiary": "#00190e",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-container": "#00a472",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "secondary": "#505f76",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "outline-variant": "#c5c6cd",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-secondary-container": "#54647a",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "secondary-container": "#d0e1fb",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#545f73",
+                        "inverse-on-surface": "#eff1f3",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#002113",
+                        "surface": "#f7f9fb",
+                        "inverse-primary": "#bcc7de",
+                        "primary": "#091426",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "tertiary-container": "#00301e",
+                        "on-surface-variant": "#45474c",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary-fixed": "#111c2d",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-bright": "#f7f9fb",
+                        "on-primary-container": "#8590a6",
+                        "primary-container": "#1e293b",
+                        "outline": "#75777d"
+                },
+                "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                },
+                "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Roboto Serif"],
+                        "label": ["Inter"]
+                }
+              },
+            },
+          }
+        </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 12px 40px rgba(25, 28, 30, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .academic-text { font-family: 'Roboto Serif', serif; }
+
+        /* Animation for pulse */
+        @keyframes pulse-emerald {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .pulse-active {
+            animation: pulse-emerald 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Hide progress by default */
+        .progress-bar { width: 0%; transition: width 1s ease-in-out; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface overflow-hidden">
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-64 flex flex-col bg-slate-50 dark:bg-[#091426] border-r-0 z-50">
+    <div class="p-6 flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+        </div>
+        <div class="flex flex-col">
+            <h1 class="font-sans font-bold text-[#091426] dark:text-white leading-none">Scholarly Atelier</h1>
+            <span class="text-[10px] text-slate-500 font-label tracking-wider uppercase">Academic AI Suite</span>
+        </div>
+    </div>
+    <div class="px-4 mb-6">
+        <button id="btn-new-research" class="w-full py-2.5 px-4 bg-primary text-on-primary rounded font-label text-sm font-medium flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+            <span class="material-symbols-outlined text-sm">add</span>
+            New Research
+        </button>
+    </div>
+    <nav class="flex-1 px-3 space-y-1">
+        <a class="flex items-center gap-3 px-3 py-2 text-[#091426] dark:text-emerald-400 font-semibold rounded hover:bg-slate-200/50 dark:hover:bg-white/5 transition-colors text-sm" href="#">
+            <span class="material-symbols-outlined">history</span> History
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 rounded hover:bg-slate-200/50 dark:hover:bg-white/5 transition-colors text-sm" href="#">
+            <span class="material-symbols-outlined">settings</span> Settings
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 rounded hover:bg-slate-200/50 dark:hover:bg-white/5 transition-colors text-sm" href="#">
+            <span class="material-symbols-outlined">ios_share</span> Export
+        </a>
+    </nav>
+</aside>
+
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-8 z-40 bg-white/70 dark:bg-[#091426]/70 backdrop-blur-xl border-b border-slate-200/15 dark:border-white/10 shadow-sm">
+    <div class="flex items-center gap-8 flex-1 max-w-3xl">
+        <h2 class="font-sans font-black text-lg tracking-tighter text-[#091426] dark:text-white shrink-0">Research Automator</h2>
+        <div class="flex-1 relative group">
+            <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-slate-400">
+                <span class="material-symbols-outlined text-sm">search</span>
+            </div>
+            <input id="topic-input" class="w-full bg-surface-container-highest border-none rounded-lg pl-10 pr-32 py-2 text-sm font-label focus:ring-1 focus:ring-primary transition-all" placeholder="Enter research topic..." type="text"/>
+            <button id="start-btn" class="absolute right-1 top-1 bottom-1 px-4 bg-primary text-on-primary text-[11px] font-bold rounded uppercase tracking-wider hover:scale-[0.98] active:scale-100 transition-transform">
+                Start Research
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Main Workspace -->
+<main class="pt-16 pl-64 h-screen flex">
+    <!-- Left Panel -->
+    <section class="w-80 flex flex-col p-6 gap-4 bg-surface-container-low overflow-y-auto">
+        <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Agent Orchestration</h3>
+            <span id="status-live" class="hidden text-[10px] px-2 py-0.5 bg-emerald-500 text-white rounded-full font-bold">LIVE</span>
+        </div>
+        
+        <!-- Planner -->
+        <div id="node-planner" class="glass-panel p-4 rounded-xl space-y-3 opacity-60 transition-all duration-500">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">schema</span>
+                    <span class="text-xs font-bold">Planner</span>
+                </div>
+                <span id="planner-status-icon" class="material-symbols-outlined text-sm">schedule</span>
+            </div>
+            <div id="planner-status-text" class="text-[11px] text-on-surface-variant leading-relaxed">
+                Awaiting request...
+            </div>
+            <div class="h-1 w-full bg-surface-container rounded-full overflow-hidden">
+                <div id="planner-progress" class="progress-bar h-full bg-on-tertiary-container"></div>
+            </div>
+        </div>
+
+        <!-- Researcher -->
+        <div id="node-researcher" class="glass-panel p-4 rounded-xl space-y-3 opacity-60 transition-all duration-500">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">travel_explore</span>
+                    <span class="text-xs font-bold">Researcher</span>
+                </div>
+                <span id="researcher-status-icon" class="material-symbols-outlined text-sm">schedule</span>
+            </div>
+            <div id="researcher-status-text" class="text-[11px] text-on-surface-variant leading-relaxed">
+                Idle
+            </div>
+            <div class="h-1 w-full bg-surface-container rounded-full overflow-hidden">
+                <div id="researcher-progress" class="progress-bar h-full bg-emerald-500"></div>
+            </div>
+        </div>
+
+        <!-- Writer -->
+        <div id="node-writer" class="glass-panel p-4 rounded-xl space-y-3 opacity-60 transition-all duration-500">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">edit_note</span>
+                    <span class="text-xs font-bold">Writer</span>
+                </div>
+                <span id="writer-status-icon" class="material-symbols-outlined text-sm">schedule</span>
+            </div>
+            <div id="writer-status-text" class="text-[11px] text-on-surface-variant leading-relaxed">
+                Idle
+            </div>
+            <div class="h-1 w-full bg-surface-container rounded-full overflow-hidden">
+                <div id="writer-progress" class="progress-bar h-full bg-primary-container"></div>
+            </div>
+        </div>
+
+        <!-- Reviewer -->
+        <div id="node-reviewer" class="glass-panel p-4 rounded-xl space-y-3 opacity-60 transition-all duration-500">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">fact_check</span>
+                    <span class="text-xs font-bold">Reviewer</span>
+                </div>
+                <span id="reviewer-status-icon" class="material-symbols-outlined text-sm">schedule</span>
+            </div>
+            <div id="reviewer-status-text" class="text-[11px] text-on-surface-variant leading-relaxed">
+                Idle
+            </div>
+            <div class="h-1 w-full bg-surface-container rounded-full overflow-hidden">
+                <div id="reviewer-progress" class="progress-bar h-full bg-amber-500"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Center Panel -->
+    <section class="flex-1 bg-surface-container-lowest p-12 overflow-y-auto">
+        <div id="manuscript-container" class="max-w-3xl mx-auto academic-text leading-relaxed prose prose-slate prose-lg">
+            <div class="space-y-6 text-center py-20 opacity-30">
+                <span class="material-symbols-outlined text-6xl">menu_book</span>
+                <p>Enter a topic to begin research generation...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Right Sidebar -->
+    <section class="w-72 bg-surface-container border-l-0 p-6 flex flex-col gap-6 overflow-y-auto">
+        <h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Review Metrics</h3>
+        <div class="glass-panel rounded-2xl p-6 text-center space-y-4">
+            <div class="relative inline-flex items-center justify-center">
+                <svg class="w-32 h-32 transform -rotate-90">
+                    <circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+                    <circle id="score-circle" class="text-on-tertiary-container transition-all duration-1000" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="364.4" stroke-width="8"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="score-text" class="text-3xl font-black text-primary">0</span>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase">Score</span>
+                </div>
+            </div>
+            <p id="score-label" class="text-xs font-medium text-slate-600">Awaiting peer review...</p>
+        </div>
+
+        <div id="feedback-container" class="space-y-4 opacity-40">
+            <div class="space-y-2">
+                <p class="text-[10px] font-bold uppercase text-on-tertiary-container flex items-center gap-1">
+                    <span class="material-symbols-outlined text-sm">thumb_up</span> Strengths
+                </p>
+                <div id="feedback-strengths" class="bg-surface-container-lowest p-3 rounded-lg text-xs italic">
+                    None yet.
+                </div>
+            </div>
+            <div class="space-y-2">
+                <p class="text-[10px] font-bold uppercase text-error flex items-center gap-1">
+                    <span class="material-symbols-outlined text-sm">warning</span> Weaknesses
+                </p>
+                <div id="feedback-weaknesses" class="bg-surface-container-lowest p-3 rounded-lg text-xs italic">
+                    None yet.
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    const topicInput = document.getElementById('topic-input');
+    const startBtn = document.getElementById('start-btn');
+    const manuscript = document.getElementById('manuscript-container');
+    const statusLive = document.getElementById('status-live');
+
+    // UI elements to update
+    const nodes = {
+        planner: {
+            container: document.getElementById('node-planner'),
+            icon: document.getElementById('planner-status-icon'),
+            text: document.getElementById('planner-status-text'),
+            progress: document.getElementById('planner-progress')
+        },
+        researcher: {
+            container: document.getElementById('node-researcher'),
+            icon: document.getElementById('researcher-status-icon'),
+            text: document.getElementById('researcher-status-text'),
+            progress: document.getElementById('researcher-progress')
+        },
+        writer: {
+            container: document.getElementById('node-writer'),
+            icon: document.getElementById('writer-status-icon'),
+            text: document.getElementById('writer-status-text'),
+            progress: document.getElementById('writer-progress')
+        },
+        reviewer: {
+            container: document.getElementById('node-reviewer'),
+            icon: document.getElementById('reviewer-status-icon'),
+            text: document.getElementById('reviewer-status-text'),
+            progress: document.getElementById('reviewer-progress')
+        }
+    };
+
+    const metrics = {
+        circle: document.getElementById('score-circle'),
+        text: document.getElementById('score-text'),
+        label: document.getElementById('score-label'),
+        feedback: document.getElementById('feedback-container'),
+        strengths: document.getElementById('feedback-strengths'),
+        weaknesses: document.getElementById('feedback-weaknesses')
+    };
+
+    function resetUI() {
+        // Reset nodes
+        Object.keys(nodes).forEach(key => {
+            nodes[key].container.classList.add('opacity-60');
+            nodes[key].container.classList.remove('border-l-4', 'border-emerald-500');
+            nodes[key].icon.innerText = 'schedule';
+            nodes[key].icon.classList.remove('text-emerald-500', 'pulse-active');
+            nodes[key].text.innerText = key === 'planner' ? 'Ready...' : 'Idle';
+            nodes[key].progress.style.width = '0%';
+        });
+        
+        // Reset manuscript
+        manuscript.innerHTML = '<div class="space-y-6 text-center py-20 opacity-30"><span class="material-symbols-outlined text-6xl">menu_book</span><p>Researching topic...</p></div>';
+        
+        // Reset metrics
+        metrics.circle.style.strokeDashoffset = '364.4';
+        metrics.text.innerText = '0';
+        metrics.label.innerText = 'Awaiting peer review...';
+        metrics.feedback.classList.add('opacity-40');
+        metrics.strengths.innerText = 'None yet.';
+        metrics.weaknesses.innerText = 'None yet.';
+    }
+
+    startBtn.addEventListener('click', () => {
+        const topic = topicInput.value.trim();
+        if (!topic) return;
+
+        resetUI();
+        statusLive.classList.remove('hidden');
+        
+        const eventSource = new EventSource(`/stream?topic=${encodeURIComponent(topic)}`);
+
+        eventSource.onmessage = (event) => {
+            const payload = JSON.parse(event.data);
+            
+            if (payload.status === 'end') {
+                eventSource.close();
+                statusLive.classList.add('hidden');
+                return;
+            }
+
+            if (payload.error) {
+                console.error(payload.error);
+                eventSource.close();
+                return;
+            }
+
+            const { node, data } = payload;
+            updateNodeUI(node, data);
+        };
+
+        eventSource.onerror = (err) => {
+            console.error("SSE Error:", err);
+            eventSource.close();
+            statusLive.classList.add('hidden');
+        };
+    });
+
+    function updateNodeUI(node, data) {
+        if (!nodes[node]) return;
+
+        const ui = nodes[node];
+        ui.container.classList.remove('opacity-60');
+        ui.container.classList.add('border-l-4', 'border-emerald-500');
+        ui.icon.innerText = 'sync';
+        ui.icon.classList.add('text-emerald-500', 'pulse-active');
+
+        // Logic for specific updates
+        if (node === 'planner') {
+            ui.text.innerText = 'Outline generated.';
+            ui.progress.style.width = '100%';
+            ui.icon.innerText = 'check_circle';
+            ui.icon.classList.remove('pulse-active');
+        } else if (node === 'researcher') {
+            ui.text.innerText = `Gathering data...`;
+            ui.progress.style.width = '100%';
+            ui.icon.innerText = 'check_circle';
+            ui.icon.classList.remove('pulse-active');
+        } else if (node === 'writer') {
+            ui.text.innerText = 'Drafting manuscript...';
+            ui.progress.style.width = '100%';
+            ui.icon.innerText = 'check_circle';
+            ui.icon.classList.remove('pulse-active');
+            
+            // Update manuscript
+            if (data.final_report) {
+                manuscript.innerHTML = marked.parse(data.final_report);
+            }
+        } else if (node === 'reviewer') {
+            ui.text.innerText = 'Analyzing quality...';
+            ui.progress.style.width = '100%';
+            ui.icon.innerText = 'check_circle';
+            ui.icon.classList.remove('pulse-active');
+
+            // Find JSON in feedback for metrics
+            try {
+                const feedbackText = data.messages[0].content;
+                // Simple score extraction if not full JSON
+                const scoreMatch = feedbackText.match(/(\d+)\/100/);
+                if (scoreMatch) {
+                    const score = parseInt(scoreMatch[1]);
+                    updateMetrics(score, feedbackText);
+                }
+            } catch(e) {}
+        }
+    }
+
+    function updateMetrics(score, text) {
+        metrics.text.innerText = score;
+        const offset = 364.4 - (364.4 * score / 100);
+        metrics.circle.style.strokeDashoffset = offset;
+        metrics.label.innerText = score >= 75 ? 'High Academic Rigor' : 'Revision Required';
+        
+        metrics.feedback.classList.remove('opacity-40');
+        
+        // Extract strengths/weaknesses from text if possible
+        if (text.includes("strengths") || text.includes("Điểm mạnh")) {
+            metrics.strengths.innerText = "Analyzed by peer reviewer.";
+            metrics.weaknesses.innerText = "See detailed feedback in terminal.";
+        }
+    }
+</script>
+</body>
+</html>
