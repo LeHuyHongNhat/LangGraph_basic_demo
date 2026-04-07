@@ -123,8 +123,8 @@ def run_agent(topic: str, use_sqlite: bool = False) -> str:
             if messages:
                 latest_msg = messages[-1]
                 if hasattr(latest_msg, "content") and latest_msg.content:
-                    preview = latest_msg.content[:200]
-                    if len(latest_msg.content) > 200:
+                    preview = latest_msg.content[:20000]
+                    if len(latest_msg.content) > 20000:
                         preview += "..."
                     print(f"\n📢 {preview}")
 
